@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Master | Topic-wise MCQ Practice</title>
+<style>
+:root{--navy:#142b50;--blue:#2563eb;--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#142b50,#2563eb);color:white;padding:24px 16px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0;font-size:clamp(25px,5vw,36px)}header p{margin:8px 0 0;color:#dbeafe}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,.btn{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer}
+nav button{background:white;color:var(--navy);border:1px solid var(--line)}nav button.active,.primary{background:var(--blue);color:white}
+main{padding:22px 0 50px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #0f172a08}
+h2{font-size:21px;margin:0 0 14px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;color:var(--ink);width:100%}.tile:hover{border-color:var(--blue);background:#f8fbff}
+.tile strong{display:block;font-size:17px}.tile small{color:var(--muted)}
+label{display:block;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}textarea{min-height:85px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.hidden{display:none!important}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:12px;margin:9px 0;cursor:pointer}.option:has(input:checked){border-color:var(--blue);background:#eff6ff}.option input{width:auto;margin-top:5px}
+.option.correct{border-color:#86efac;background:#f0fdf4}.option.wrong{border-color:#fca5a5;background:#fef2f2}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;background:#f1f5f9}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.secondary{background:#eaf0f8;color:var(--navy)}.danger{background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.note{font-size:13px;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;padding:12px;border-radius:10px}
+footer{text-align:center;color:var(--muted);padding:22px;font-size:13px}
+@media(max-width:560px){.panel{padding:15px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>EXAM MASTER</h1><p>Topic-wise MCQ Practice • Learn · Practice · Improve</p></div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="practice">प्रैक्टिस</button>
+<button data-tab="admin">Admin Panel</button>
+<button data-tab="about">कैसे इस्तेमाल करें</button>
+</nav>
+<main>
+<section id="practice">
+<div class="panel">
+<h2>अपनी परीक्षा और विषय चुनें</h2>
+<div class="row">
+<div><label for="examSelect">परीक्षा</label><select id="examSelect"><option>RRB NTPC</option><option>RRB Group D</option><option>UPSSSC PET</option><option>SSC CGL</option><option>अन्य</option></select></div>
+<div><label for="subjectSelect">विषय</label><select id="subjectSelect"></select></div>
+<div><label for="topicSelect">टॉपिक</label><select id="topicSelect"></select></div>
+</div>
+<div class="actions"><button class="primary" id="startBtn">MCQ शुरू करें</button><button class="secondary" id="allBtn">इस विषय के सभी प्रश्न</button></div>
+</div>
+<div id="quizArea" class="panel hidden"></div>
+<div id="resultArea" class="panel hidden"></div>
+<div class="panel"><h2>टॉपिक के अनुसार प्रश्न</h2><div id="topicCounts" class="grid"></div></div>
+</section>
+
+<section id="admin" class="hidden">
+<div class="panel">
+<h2>Admin Panel – MCQ जोड़ें</h2>
+<p class="muted">यह शुरुआती ऑफलाइन संस्करण है। प्रश्न इसी ब्राउज़र में सेव होंगे।</p>
+<div class="row">
+<div><label>परीक्षा</label><select id="aExam"><option>RRB NTPC</option><option>RRB Group D</option><option>UPSSSC PET</option><option>SSC CGL</option><option>अन्य</option></select></div>
+<div><label>विषय</label><input id="aSubject" placeholder="जैसे गणित, इतिहास, विज्ञान"></div>
+<div><label>टॉपिक</label><input id="aTopic" placeholder="जैसे प्रतिशत, संख्या पद्धति"></div>
+</div>
+<label>प्रश्न</label><textarea id="aQuestion" placeholder="अपना प्रश्न लिखें"></textarea>
+<div class="row">
+<div><label>विकल्प A</label><input id="a0"></div><div><label>विकल्प B</label><input id="a1"></div>
+<div><label>विकल्प C</label><input id="a2"></div><div><label>विकल्प D</label><input id="a3"></div>
+</div>
+<div class="row">
+<div><label>सही विकल्प</label><select id="aCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+<div><label>व्याख्या (वैकल्पिक)</label><input id="aExplanation" placeholder="सही उत्तर का कारण"></div>
+</div>
+<div class="actions"><button class="primary" id="saveBtn">प्रश्न सेव करें</button><button class="secondary" id="clearForm">फॉर्म साफ करें</button></div>
+</div>
+<div class="panel">
+<h2>Excel/CSV से प्रश्न जोड़ें</h2>
+<p class="muted">CSV की पहली पंक्ति में ये कॉलम रखें: exam,subject,topic,question,A,B,C,D,correct,explanation. सही विकल्प में A/B/C/D लिखें। UTF-8 CSV उपयोग करें।</p>
+<input type="file" id="csvFile" accept=".csv,text/csv">
+<div class="actions"><button class="secondary" id="downloadTemplate">CSV Template डाउनलोड करें</button><button class="secondary" id="exportBtn">मेरे प्रश्न Export करें</button></div>
+</div>
+<div class="panel"><h2>सेव किए गए प्रश्न <span id="qCount" class="muted"></span></h2><div id="adminList"></div></div>
+<div class="note">महत्वपूर्ण: यह डेमो एडमिन पैनल पासवर्ड-सुरक्षित नहीं है और डेटा केवल इसी डिवाइस/ब्राउज़र में रहता है। इसे सार्वजनिक वेबसाइट बनाने से पहले सुरक्षित लॉगिन और ऑनलाइन डेटाबेस जोड़ना होगा।</div>
+</section>
+
+<section id="about" class="hidden">
+<div class="panel"><h2>इसे कैसे इस्तेमाल करें?</h2>
+<ol><li>Admin Panel में जाकर परीक्षा, विषय और टॉपिक लिखें।</li><li>प्रश्न और चार विकल्प जोड़ें; सही विकल्प चुनें।</li><li>एक-एक प्रश्न सेव करें या CSV से कई प्रश्न Import करें।</li><li>प्रैक्टिस टैब में परीक्षा, विषय और टॉपिक चुनकर टेस्ट दें।</li><li>उत्तर जाँचें और अंत में अपना स्कोर देखें।</li></ol>
+<p class="note">अभी यह एक single-file prototype है। अलग-अलग मोबाइल/कंप्यूटर पर प्रश्न साझा करने और वेबसाइट को सार्वजनिक करने के लिए अगला चरण hosting + database setup होगा।</p></div>
+</section>
+</main>
+</div>
+<footer>EXAM MASTER • Topic-wise MCQ Practice</footer>
+<script>
+const KEY='examMasterQuestionsV1';
+const demo=[
+{exam:'RRB NTPC',subject:'सामान्य विज्ञान',topic:'मानव शरीर',question:'मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?',options:['अग्न्याशय','यकृत','थायरॉइड','पीयूष ग्रंथि'],correct:1,explanation:'यकृत (लिवर) मानव शरीर की सबसे बड़ी ग्रंथि है।'}
+];
+let questions=JSON.parse(localStorage.getItem(KEY)||'null')||demo;
+let current=[],index=0,answers={},checked=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(KEY,JSON.stringify(questions));renderAll()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function uniq(a){return [...new Set(a)].sort((x,y)=>x.localeCompare(y,'hi'))}
+function updateFilters(){
+ let exam=$('examSelect').value, qs=questions.filter(q=>q.exam===exam);
+ let subjects=uniq(qs.map(q=>q.subject));let old=$('subjectSelect').value;
+ $('subjectSelect').innerHTML=subjects.map(s=>`<option>${esc(s)}</option>`).join('')||'<option>कोई विषय नहीं</option>';
+ if(subjects.includes(old))$('subjectSelect').value=old;updateTopics();
+}
+function updateTopics(){
+ let exam=$('examSelect').value,sub=$('subjectSelect').value;
+ let topics=uniq(questions.filter(q=>q.exam===exam&&q.subject===sub).map(q=>q.topic));
+ $('topicSelect').innerHTML=topics.map(t=>`<option>${esc(t)}</option>`).join('')||'<option>कोई टॉपिक नहीं</option>';
+}
+function renderCounts(){
+ let exam=$('examSelect').value;
+ let groups={};questions.filter(q=>q.exam===exam).forEach(q=>{let k=q.subject+' • '+q.topic;groups[k]=(groups[k]||0)+1});
+ $('topicCounts').innerHTML=Object.entries(groups).map(([k,n])=>`<div class="tile"><strong>${esc(k)}</strong><small>${n} प्रश्न</small></div>`).join('')||'<p class="muted">अभी प्रश्न नहीं हैं। Admin Panel से प्रश्न जोड़ें।</p>';
+}
+function renderAll(){updateFilters();renderCounts();renderAdmin()}
+function start(all=false){
+ let exam=$('examSelect').value,sub=$('subjectSelect').value,topic=$('topicSelect').value;
+ current=questions.filter(q=>q.exam===exam&&q.subject===sub&&(all||q.topic===topic));
+ if(!current.length){$('quizArea').classList.remove('hidden');$('quizArea').innerHTML='<p>इस टॉपिक में अभी प्रश्न उपलब्ध नहीं हैं। Admin Panel से MCQ जोड़ें।</p>';return}
+ index=0;answers={};checked=false;$('resultArea').classList.add('hidden');$('quizArea').classList.remove('hidden');renderQuestion();
+}
+function renderQuestion(){
+ let q=current[index];checked=false;
+ $('quizArea').innerHTML=`<div class="row"><div><span class="muted">${esc(q.exam)} / ${esc(q.subject)} / ${esc(q.topic)}</span></div><div style="text-align:right"><b>प्रश्न ${index+1} / ${current.length}</b></div></div><div style="height:7px;background:#e2e8f0;border-radius:9px;margin:14px 0"><div style="height:7px;background:#2563eb;border-radius:9px;width:${(index+1)/current.length*100}%"></div></div><h2>${esc(q.question)}</h2><div id="opts">${q.options.map((o,i)=>`<label class="option" data-i="${i}"><input type="radio" name="answer" value="${i}"><span><b>${'ABCD'[i]}.</b> ${esc(o)}</span></label>`).join('')}</div><div id="feedback"></div><div class="actions"><button class="primary" id="checkBtn">उत्तर जाँचें</button><button class="secondary hidden" id="nextBtn">${index===current.length-1?'रिजल्ट देखें':'अगला प्रश्न'}</button></div>`;
+ $('checkBtn').onclick=checkAnswer;$('nextBtn').onclick=nextQuestion;
+}
+function checkAnswer(){
+ let sel=document.querySelector('input[name=answer]:checked');if(!sel){alert('कृपया एक विकल्प चुनें।');return}
+ let chosen=+sel.value,q=current[index];answers[index]=chosen;checked=true;
+ document.querySelectorAll('.option').forEach((el,i)=>{if(i===q.correct)el.classList.add('correct');if(i===chosen&&chosen!==q.correct)el.classList.add('wrong');el.querySelector('input').disabled=true});
+ $('feedback').innerHTML=`<div class="feedback">${chosen===q.correct?'<span class="good">सही उत्तर! ✓</span>':'<span class="bad">गलत उत्तर</span>'}<br><b>सही उत्तर: ${'ABCD'[q.correct]}. ${esc(q.options[q.correct])}</b>${q.explanation?'<br>'+esc(q.explanation):''}</div>`;
+ $('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
+}
+function nextQuestion(){if(index<current.length-1){index++;renderQuestion()}else showResult()}
+function showResult(){let score=current.reduce((n,q,i)=>n+(answers[i]===q.correct?1:0),0);$('quizArea').classList.add('hidden');$('resultArea').classList.remove('hidden');$('resultArea').innerHTML=`<h2>टेस्ट पूरा हुआ!</h2><p style="font-size:30px;font-weight:800;color:#2563eb">${score} / ${current.length}</p><p>सही उत्तर: ${score} &nbsp; | &nbsp; गलत/छूटे: ${current.length-score}</p><div class="actions"><button class="primary" onclick="start()">दोबारा टेस्ट दें</button><button class="secondary" onclick="location.reload()">होम पर जाएँ</button></div>`}
+function clearForm(){['aSubject','aTopic','aQuestion','a0','a1','a2','a3','aExplanation'].forEach(id=>$(id).value='');$('aCorrect').value='0'}
+function addQuestion(q){questions.push(q);save()}
+$('saveBtn').onclick=()=>{
+ let vals=['a0','a1','a2','a3'].map(id=>$(id).value.trim());
+ let q={exam:$('aExam').value,subject:$('aSubject').value.trim(),topic:$('aTopic').value.trim(),question:$('aQuestion').value.trim(),options:vals,correct:+$('aCorrect').value,explanation:$('aExplanation').value.trim()};
+ if(!q.subject||!q.topic||!q.question||vals.some(v=>!v)){alert('कृपया विषय, टॉपिक, प्रश्न और चारों विकल्प भरें।');return}
+ addQuestion(q);clearForm();alert('प्रश्न सेव हो गया।');
+};
+$('clearForm').onclick=clearForm;
+function renderAdmin(){
+ $('qCount').textContent='('+questions.length+')';
+ $('adminList').innerHTML=questions.length?`<table><thead><tr><th>परीक्षा / विषय / टॉपिक</th><th>प्रश्न</th><th></th></tr></thead><tbody>${questions.map((q,i)=>`<tr><td>${esc(q.exam)}<br>${esc(q.subject)}<br><small>${esc(q.topic)}</small></td><td>${esc(q.question)}</td><td><button class="danger" onclick="deleteQ(${i})">हटाएँ</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">कोई प्रश्न सेव नहीं है।</p>';
+}
+window.deleteQ=i=>{if(confirm('क्या यह प्रश्न हटाना है?')){questions.splice(i,1);save()}};
+$('examSelect').onchange=()=>{updateFilters();renderCounts()};
+$('subjectSelect').onchange=()=>{updateTopics()};
+$('startBtn').onclick=()=>start(false);$('allBtn').onclick=()=>start(true);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));['practice','admin','about'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});
+function parseCSV(text){
+ let rows=[],row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){cell+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else cell+=c}
+ row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+$('csvFile').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;let rows=parseCSV(await f.text());if(rows.length<2){alert('CSV में हेडर और कम से कम एक प्रश्न होना चाहिए।');return}
+ let heads=rows.shift().map(x=>x.trim().toLowerCase());let added=0;
+ rows.forEach(r=>{let o={};heads.forEach((h,i)=>o[h]=(r[i]||'').trim());let c='ABCD'.indexOf((o.correct||'').toUpperCase());if(c<0||!o.question||!o.subject||!o.topic||!o.A||!o.B||!o.C||!o.D)return;questions.push({exam:o.exam||'RRB NTPC',subject:o.subject,topic:o.topic,question:o.question,options:[o.A,o.B,o.C,o.D],correct:c,explanation:o.explanation||''});added++});
+ save();alert(added+' प्रश्न Import हुए।');e.target.value='';
+};
+$('downloadTemplate').onclick=()=>{let csv='exam,subject,topic,question,A,B,C,D,correct,explanation\nRRB NTPC,गणित,प्रतिशत,20 का 10% कितना है?,1,2,3,4,B,10% of 20 = 2\n';download(csv,'mcq_template.csv','text/csv;charset=utf-8')};
+$('exportBtn').onclick=()=>{let rows=[['exam','subject','topic','question','A','B','C','D','correct','explanation'],...questions.map(q=>[q.exam,q.subject,q.topic,q.question,...q.options,'ABCD'[q.correct],q.explanation||''])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');download('\ufeff'+csv,'my_mcq_questions.csv','text/csv;charset=utf-8')};
+function download(data,name,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+renderAll();
+</script>
+</body></html>
